@@ -64,7 +64,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build \
 
 # Certificats CA, timezone et compte non privilégié (scratch n'a pas d'outil
 # de création d'utilisateur : /etc/passwd et /etc/group sont fabriqués ici).
-FROM alpine:3.24 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates tzdata \
     && addgroup -g 1000 -S pilot \
     && adduser -u 1000 -S -D -H -G pilot -s /sbin/nologin pilot
