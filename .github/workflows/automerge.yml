@@ -45,7 +45,12 @@ jobs:
             gh pr edit "$PR" --base dev
           fi
           # Lié au commit de cet événement : un commit plus récent relance ce job.
-          gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA"
+          # Trois essais : l'API GitHub renvoie parfois un 504 passager.
+          for i in 1 2 3; do
+            gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA" && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
           echo "armed=true" >> "$GITHUB_OUTPUT"
 
       # Une fusion faite avec GITHUB_TOKEN ne déclenche pas les workflows `push` :
