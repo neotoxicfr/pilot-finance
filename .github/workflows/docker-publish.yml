@@ -124,7 +124,7 @@ jobs:
         # (curl 6) et bloquait le scan. Binaire pris sur la release GitHub, empreinte
         # SHA-256 vérifiée contre le fichier de sommes de la même release.
         env:
-          TRIVY_VERSION: 0.76.2
+          TRIVY_VERSION: 0.77.0
         run: |
           cd "$RUNNER_TEMP"
           base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
